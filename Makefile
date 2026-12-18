@@ -38,7 +38,8 @@ UV      := uv
 COMPOSE := docker compose
 
 .PHONY: help check-tools check-docker env hooks setup lint format test todo ci profiles \
-        db-up db-wait db-smoke db-down db-reset db-psql db-logs lab clean host-only register
+        db-up db-wait db-smoke db-down db-reset db-psql db-logs lab clean host-only register \
+        fetch-ceda fetch-terrasetu
 
 help: ## List the targets
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' Makefile \
@@ -149,6 +150,13 @@ register: ## Register a downloaded file in data/raw/<SRC>/_manifest.jsonl (copie
 	  || { echo 'usage: make register SRC=<source_id> FILE=<path> URL=<url> [NOTES="..."] [LICENCE="..."]'; exit 1; }
 	$(UV) run register-raw --source "$(SRC)" --file "$(FILE)" --url "$(URL)" \
 	  $(if $(NOTES),--notes "$(NOTES)") $(if $(LICENCE),--licence "$(LICENCE)")
+
+fetch-ceda: ## Fetch UP mandi prices from the CEDA API (CEDA_API_KEY in .env; 40 calls/hour; resumable)
+	$(UV) run fetch-ceda --level state --no-parquet
+	$(UV) run fetch-ceda --level district
+
+fetch-terrasetu: ## Scrape UP district groundwater extraction (CGWB data) from TerraSetu's pages
+	$(UV) run fetch-terrasetu
 
 # ---------------------------------------------------------------- notebooks
 lab: ## Start JupyterLab on the EDA notebooks

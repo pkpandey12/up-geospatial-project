@@ -29,9 +29,17 @@ sources join cleanly at district level and give an ethanol ranking someone could
 | Quality factor | profile `quality_measure` | District | 1.0 everywhere for Phase 1 (S-1 b) |
 | Input price | cane SAP (constant); maize from `agmarknet_ceda`; FCI rice (constant) | Market → Census 2011 district | Regulated prices can't rank; maize may |
 | Groundwater stress (hard filter) | `cgwb_gw` | Block listed under district | Share of over-exploited + critical blocks |
-| Land price | `igrs_circle_rates` (sample), `industrial_land` | Sub-registrar / park → district | Calibrate with the partner's deal prices |
+| Land price | `industrial_land` (UPSIDA Land Bank, 3,984 plots in 102 areas; UPEIDA nodes); ~~`igrs_circle_rates`~~ skipped in Phase 1 (see below) | Park / industrial area → district (UPSIDA's "District" is its regional office: map each area to its revenue district) | Calibrate with the partner's deal prices; land confidence = low |
 | Climate flags | `nasa_power` at `wikidata_hq` points (EDA 11) | HQ point | Heat days, rainfall CV; GHI barely varies (×1.1) |
 | Power | `uperc_tariff` | State | Constant: sets the level, not the order |
+
+**Circle rates skipped in Phase 1** (decided 18 Dec 2026, replaces S-2 (a)). The IGRS
+site is very slow (captcha per PDF), and the sample of 10–15 districts could never meet the
+keep rule, so circle rates could only ever be a check, not a ranking variable. They also sit
+below market by unknown amounts, and land, spread over the plant's life, probably moves ₹/t
+far less than raw material. Land comes from `industrial_land` plus the partner's deal prices,
+rated low confidence. Revisit only if the go/pivot decision turns on cheap farmland: then
+3–4 districts (the partner's districts and one in Bundelkhand), not 10–15.
 
 **Keep rule** (design doc): ≥ 70 of 75 districts, data ≤ 3 years old (or age shown),
 varies enough to change a ranking, licence allows the use.

@@ -15,23 +15,23 @@ Tick as you go. "Size" is an estimate unless marked ✓.
 
 | ✓ | Priority | Card | source_id | What to get | Format, size (est.) | Why now |
 |---|---|---|---|---|---|---|
-| ☐ | 1 | [D-E6](#d-e6-groundwater-block-categories-cgwb) | `cgwb_gw` | UP groundwater assessment, block table (2025 via INGRES, else 2024 PDF) | XLSX/CSV <1 MB, or PDF 5–30 MB | Ethanol's water filter |
-| ☐ | 2 | [D-E2](#d-e2-lok-sabha-q-324-cane-yield-and-mills) | `sansad_cane` | LS Q 324 (2 Dec 2025) PDF with Annex I and II | PDF ~1 MB | Fills the 2020+ cane gap (30 districts) |
-| ☐ | 3 | [D-E9b](#d-e9b-mandi-prices-for-maize-and-rice-ceda-agmarknet) | `agmarknet_ceda` | Monthly maize, paddy, rice, broken rice prices, UP, all districts | CSV 1–10 MB per commodity | Grain ethanol inputs (S-4) |
-| ☐ | 4 | [D-E5](#d-e5-distilleries-and-ethanol-capacity) | `dfpd_distilleries` | DFPD approved-projects annexure (+ Dataful CSV if easy) | PDF 1–3 MB | Existing feedstock use |
-| ☐ | 5 | [D-E7b](#d-e7b-industrial-area-rates-upeida-upsida) | `industrial_land` | UPEIDA EOI brochure; any UPSIDA rate list | PDF 2–10 MB | Land: the cheap-land alternative |
-| ☐ | 6 | [D-E7a](#d-e7a-circle-rates-sample-of-1015-districts) | `igrs_circle_rates` | Circle-rate PDFs for 10–15 districts (S-2) | PDF 0.5–5 MB each | Land: rural ₹/sq m |
-| ☐ | 7 | [D-E4](#d-e4-sugar-mills-list-for-later-s-1) | `sugar_mills` | Cane department's mill list (if it exists as a table) | PDF/HTML <2 MB | S-1 (a) later; quick look only |
-| ☐ | 8 | [D-C1](#d-c1-livestock-census) | `livestock_census` | 20th census UP district table (or 21st if out) | CSV/XLSX <1 MB | CBG dung |
-| ☐ | 9 | [D-C2](#d-c2-residue-to-crop-ratios) | `residue_ratios` | MNRE/ASCI biomass study PDF | PDF 2–10 MB | CBG residue ratios |
-| ☐ | 10 | [D-C3](#d-c3-existing-cbg-plants) | `cbg_plants` | GOBARdhan plant list export (UP); CSE UP report | CSV <1 MB; PDF 2–5 MB | CBG existing use |
-| ☐ | 11 | [D-E10](#d-e10-tariff-order-citation-only) | `uperc_tariff` | UPERC FY 2026-27 tariff order PDF | PDF 5–20 MB | Citation for a constant |
-| ☐ | 12 | [D-E11](#d-e11-odop-reference) | `sansad_odop` | LS Q 493 (28 Nov 2024) PDF | PDF ~1 MB | Reference check |
+| ☑ | 1 | [D-E6](#d-e6-groundwater-block-categories-cgwb) | `cgwb_gw` | UP groundwater assessment, block table (2025 via INGRES, else 2024 PDF) (**registered 18 Dec (2024 report, 2024/25 fact sheets, GWRA-2025 block list)**) | XLSX/CSV <1 MB, or PDF 5–30 MB | Ethanol's water filter |
+| ☑ | 2 | [D-E2](#d-e2-lok-sabha-q-324-cane-yield-and-mills) | `sansad_cane` | LS Q 324 (2 Dec 2025) PDF with Annex I and II (**registered 18 Dec**) | PDF ~1 MB | Fills the 2020+ cane gap (30 districts) |
+| ☑ | 3 | [D-E9b](#d-e9b-mandi-prices-for-maize-and-rice-ceda-agmarknet) | `agmarknet_ceda` | Daily maize, paddy, wheat, rice prices by market, UP, all districts: **via the API now** (`uv run fetch-ceda`), not by hand | JSON, gzipped, one file per crop per month | Grain ethanol inputs (S-4) |
+| ☑ | 4 | [D-E5](#d-e5-distilleries-and-ethanol-capacity) | `dfpd_distilleries` | DFPD approved-projects annexure (+ Dataful CSV if easy) (**registered 18 Dec (PDF; no Dataful CSV)**) | PDF 1–3 MB | Existing feedstock use |
+| ☑ | 5 | [D-E7b](#d-e7b-industrial-area-rates-upeida-upsida) | `industrial_land` | UPEIDA EOI brochure; any UPSIDA rate list (**registered 18 Dec (UPEIDA PDF; UPSIDA Land Bank, 3,984 plots)**) | PDF 2–10 MB | Land: the cheap-land alternative |
+| — | 6 | [D-E7a](#d-e7a-circle-rates-sample-of-1015-districts) | `igrs_circle_rates` | **Skipped in Phase 1** (18 Dec 2026; see `docs/eda/plan.md`) | — | — |
+| ☑ | 7 | [D-E4](#d-e4-sugar-mills-list-for-later-s-1) | `sugar_mills` | Cane department's mill list (if it exists as a table) (**registered 18 Dec: state statistics only, no mill list**) | PDF/HTML <2 MB | S-1 (a) later; quick look only |
+| ☑ | 8 | [D-C1](#d-c1-livestock-census) | `livestock_census` | 20th census UP district table (or 21st if out) (**registered 18 Dec: data.gov.in CSV, 75 districts**) | CSV/XLSX <1 MB | CBG dung |
+| ☑ | 9 | [D-C2](#d-c2-residue-to-crop-ratios) | `residue_ratios` | MNRE/ASCI biomass study PDF (**registered 18 Dec (full MNRE/ASCI study)**) | PDF 2–10 MB | CBG residue ratios |
+| ☑ | 10 | [D-C3](#d-c3-existing-cbg-plants) | `cbg_plants` | GOBARdhan plant list export (UP); CSE UP report (**both registered 18 Dec; GOBARdhan list scraped: 125 UP plants**) | CSV <1 MB; PDF 2–5 MB | CBG existing use |
+| ☑ | 11 | [D-E10](#d-e10-tariff-order-citation-only) | `uperc_tariff` | UPERC FY 2026-27 tariff order PDF (**registered 18 Dec**) | PDF 5–20 MB | Citation for a constant |
+| ☑ | 12 | [D-E11](#d-e11-odop-reference) | `sansad_odop` | LS Q 493 (28 Nov 2024) PDF (**registered 18 Dec**) | PDF ~1 MB | Reference check |
 | ☐ | 13 | [D-E1b](#d-e1b-des-apy-official-optional) | `apy_des` | DES APY UP export for 2024-25 | XLSX/CSV 1–5 MB | Only if DQ-006 needs it |
 | ☐ | 14 | [D-E3](#d-e3-icrisat-district-level-database-low) | `icrisat_dld` | ICRISAT-TCI apportioned crop file | CSV/XLSX 5–50 MB | History only; skip unless needed |
-| ☐ | 7b | [D-E12](#d-e12-niti-aayog-ethanol-roadmap-verifies-the-profile) | `niti_ethanol_roadmap` | NITI Aayog, Roadmap for Ethanol Blending in India 2020-25 | PDF 2–10 MB | Verifies the ethanol yields in `ethanol.yaml` |
+| ☑ | 7b | [D-E12](#d-e12-niti-aayog-ethanol-roadmap-verifies-the-profile) | `niti_ethanol_roadmap` | NITI Aayog, Roadmap for Ethanol Blending in India 2020-25 (**registered 18 Dec**) | PDF 2–10 MB | Verifies the ethanol yields in `ethanol.yaml` |
 
-**About 1–2 hours** for priorities 1–6 if the sites behave; circle rates are the slow one.
+**18 Dec 2026:** ethanol downloads are done except circle rates, which are skipped in Phase 1 (D-E7a). All planned downloads are in. INGRES is covered: district extraction history (2009–2025) scraped from TerraSetu's CGWB pages (`uv run fetch-terrasetu`).
 
 ## How every card works
 
@@ -111,16 +111,25 @@ Tick as you go. "Size" is an estimate unless marked ✓.
 | **Quality** | Arrivals are partial; maize is traded mostly in the west; FCI procurement isn't in mandi prices |
 | **Alternative** | agmarknet.gov.in directly (same data, harder to export) |
 
-**Get it.** The old `README.html` link is dead (404): use the portal.
-1. https://agmarknet.ceda.ashoka.edu.in/ → *Data Portal* → Commodity: **Maize** (id 4) →
-   State: Uttar Pradesh → Districts: All → Calculation: **Monthly** → Start 01/01/2015,
-   End: latest → *Download Data*. It asks for your email and an OTP.
-2. Repeat for **Paddy(Dhan)(Common)** (2), **Rice** (3), **Broken Rice** (293), **Wheat** (1).
-3. One register call per file:
-   ```bash
-   make register SRC=agmarknet_ceda FILE=~/Downloads/<file>.csv URL="https://agmarknet.ceda.ashoka.edu.in/" NOTES="Maize, UP, all districts, monthly, 2015-01 to 2026-10"
-   ```
+**Get it (18 Dec 2026: replaced by the API).** The portal's *Download Data* button doesn't
+start, and the chart CSV is state-level only. Use the API instead:
+1. Get a free key: https://api.ceda.ashoka.edu.in/documentation/ (email + OTP). Put it in
+   `.env` as `CEDA_API_KEY=...` (git-ignored; never commit it).
+2. `make fetch-ceda` runs both levels for the last 3 years with data (2022-11 to 2025-10):
+   - `uv run fetch-ceda --level state`: wheat, paddy, rice as the UP average (3 calls;
+     their prices are government-set, so a statewide series is enough);
+   - `uv run fetch-ceda`: maize, daily prices per market for all 71 districts, one call per
+     month (36 calls).
+
+   Each response is saved in `data/raw/agmarknet_ceda/` and registered
+   (`fetched_by=extractor`). The API allows **40 calls per hour**; the client waits for the
+   window to reset, so leave it running. It is resumable: re-run it after a failure.
+   Tidy tables: `data/interim/agmarknet_ceda/prices_daily.parquet` (maize per market) and
+   `state_prices_daily.parquet`. Longer history is a backfill (`--from 2015-01`) if the EDA
+   ever needs trends; not needed now (decided 18 Dec 2026).
+3. Broken Rice (293) is left out: no UP rows at any level (DQ-010).
 - **If it moved:** https://ceda.ashoka.edu.in/ → Data → Agri-market data.
+- Code: `src/up_siting/extract/ceda.py`; Learn: `docs/learn/http-extractor.md`.
 
 ### D-E5. Distilleries and ethanol capacity
 
@@ -165,6 +174,12 @@ Tick as you go. "Size" is an estimate unless marked ✓.
 - **If it moved:** invest.up.gov.in → Land bank / UPEIDA; Nivesh Mitra land bank.
 
 ### D-E7a. Circle rates: sample of 10–15 districts
+
+> **Skipped in Phase 1** (decided 18 Dec 2026). The site is very slow (captcha per PDF), a
+> 10–15-district sample can't meet the keep rule, and land likely moves the ranking little.
+> Land comes from `industrial_land` (UPSIDA Land Bank, UPEIDA) plus the partner's deal
+> prices. If the go/pivot decision turns on cheap farmland, use this card for 3–4 districts
+> only (the partner's districts and one in Bundelkhand). Reasons: `docs/eda/plan.md`.
 
 | | |
 |---|---|
@@ -285,3 +300,16 @@ straw, maize stalks/cobs, cane trash/tops, and surplus fractions → `cbg.yaml` 
 2. https://cseindia.org/content/downloadreports/12120 (CSE, CBG landscape in UP, Mar 2024).
 3. `make register SRC=cbg_plants FILE=... URL="..."` per file.
 - **Alternative:** SATAT LoI / commissioned-plant lists (satat.co.in or MoPNG), free.
+
+> **18 Dec 2026: how the GOBARdhan list was got.** The page's download icon
+> (`export-all-projects`) redirects to a login, so there is no public export. The list table
+> itself is public and takes a state filter in the URL: `plants-list?state=9&page=N` (UP = LGD
+> state code 9; 13 pages, DDWS plants) plus `&ministry%5B%5D=260` ("Others", 1 page). Those 14
+> pages were saved as served (gzipped HTML) and registered; the parsed table is
+> `data/interim/cbg_plants/gobardhan_up_plants.csv`: **125 plants** in all 75 districts, 122
+> functional, median 45 m³/day biogas, largest 140; total ~6,700 m³/day. Almost all are
+> SBM(G) community biogas plants on cattle dung; only one is named as CBG (Panchnam Agritech,
+> Jaunpur, no status or capacity). The other ministry filters (MoPNG, MNRE, DAHD …) return no
+> UP rows, so **commercial CBG plants are not on this public list**: use the CSE report and
+> SATAT for those. One plant (Ranbirpur, Mau) appears on both lists. Per-plant detail pages
+> were **not** fetched: they show the contact person's phone and email.

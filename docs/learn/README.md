@@ -21,3 +21,4 @@ here, the concepts that matter, the commands, common mistakes and interview ques
 | [pydantic](pydantic.md) | Phase 1: product profiles |
 | [Raw manifest (`make register`)](raw-manifest.md) | Phase 1: `extract/manifest.py` |
 | [Config overlays (private partner data)](config-overlays.md) | Phase 1: `config/product_profiles/private/` |
+| [HTTP extractor (`fetch-ceda`)](http-extractor.md) | Phase 1: `extract/ceda.py` |
