@@ -12,8 +12,8 @@ Difficulty: 1 = warm-up, 2 = needs thought, 3 = design work.
 
 ## Phase 1: EDA
 
-Phase 1 split: Claude loads each source into a tidy, LGD-keyed table (loader notebooks
-10, 11, …); you build the joins, the analysis and the cost model. Order below = suggested
+Phase 1 split: Claude loads each source into a tidy table at its own grain, LGD-keyed
+where unambiguous (loader notebooks 10–16); you build the joins, the analysis and the cost model. Order below = suggested
 order (ethanol first).
 
 | ✓ | Item | File | Checked by | Practises | Diff. |
@@ -23,7 +23,10 @@ order (ethanol first).
 | ☐ | `effective_input_ratio(raw_material, district_quality)`: the relative quality factor | `src/up_siting/profiles/derive.py` | `tests/test_profiles_derive.py::test_effective_input_ratio*` | guarding optional config, a modelling rule in code | 1 |
 | ☐ | `route_feedstock_tonnes(profile, tpd, route)`: feedstock for one ethanol route | `src/up_siting/profiles/derive.py` | `tests/test_profiles_derive.py::test_route_feedstock_*` | reuse, filtering config | 1 |
 | ☐ | EDA step 2: coverage audit (re-scoped: reads manifests + loader outputs) | `notebooks/eda/02_coverage.ipynb` | the `assert` cell at the end of each section | DuckDB over JSONL and Parquet, cross join, pivot, gap analysis | 2 |
-| ☐ | EDA steps 5–6: the district table (ethanol), coverage per column, redundancy | `notebooks/eda/03_district_table.ipynb` | assert cells (75 rows, unique LGD, coverage) | left joins onto a spine, `validate=`, Spearman | 2 |
+| ☐ | EDA steps 5–6: the district table (ethanol), coverage per column, redundancy. Session 3 added pseudocode + asserts for the D-45 cane fill and sensitivity run (§1b), the crushed share and DFPD context (§2), the Census-2011 join, parent proxy and D-47 thin-market fallback (§4; **you set N**), and D-48 block shares with/without city units (§5) | `notebooks/eda/03_district_table.ipynb` | assert cells (75 rows, unique LGD, coverage) | left joins onto a spine, `validate=`, Spearman | 2 |
+| ☐ | `map_census2011_to_lgd(df, code_col, name_col, spine, name_map)`: Census 2011 code → LGD, by name for the post-2011 districts (DQ-015) | `src/up_siting/common/census.py` | `tests/test_census.py` (5 tests, incl. 151 → Pilibhit 173) | join keys that look alike but aren't, anti-joins, `validate=` | 2 |
+| ☐ | Seed `industrial_area_district.csv`: each of the 102 UPSIDA areas → LGD district, with evidence. Start from `data/interim/industrial_land/upsida_areas.csv` (EDA 16) | `dbt/seeds/industrial_area_district.csv` | `tests/test_seed_industrial_area.py`; `dbt/seeds/schema.yml` (relationship test to the spine) | hand-built crosswalks, recording evidence, dbt tests | 2 |
+| ☐ | Alias for TerraSetu's `gautam-buddh-nagar` slug (DQ-016) | `dbt/seeds/district_aliases.csv` → rerun EDA 01 | `tests/test_notebooks.py` (seeds regenerate) | alias tables | 1 |
 | ☐ | Log every gap/surprise | `docs/eda/data-quality-log.md` | review | data-quality discipline | 1 |
 | ☐ | Stretch: make `size_class` table-driven (one constant of thresholds; decided 24 Nov) | `src/up_siting/profiles/derive.py` | existing `test_size_class_*` | data over code | 1 |
 

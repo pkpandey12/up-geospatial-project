@@ -31,3 +31,13 @@ lgd_district_code,lgd_district_name,alias,alias_type,evidence,note
 144,Gautam Buddha Nagar,Gautam Budh Nagar,spelling_variant,general_knowledge,
 144,Gautam Buddha Nagar,G.B. Nagar,alternate_name,general_knowledge,"Abbreviation"
 168,Mau,Maunath Bhanjan,alternate_name,general_knowledge,"Name of the HQ town"
+130,Bareilly,Bareily,spelling_variant,source_text,"DFPD distillery list (2018-22)"
+130,Bareilly,Barielly,spelling_variant,source_text,"Lok Sabha Q 324 (2025), Annexure II"
+125,Bahraich,Behraich,spelling_variant,source_text,"Lok Sabha Q 324 (2025), Annexure II"
+180,Shahjahanpur,Sahjahanpur,spelling_variant,source_text,"Lok Sabha Q 324 (2025), Annexure II"
+132,Bijnor,Bijnore,spelling_variant,source_text,"DFPD distillery list (2018-22)"
+172,Muzaffarnagar,Muzzaffarnagar,spelling_variant,source_text,"DFPD distillery list (2018-22)"
+172,Muzaffarnagar,Muzzafarnagar,spelling_variant,source_text,"DFPD distillery list (2018-22)"
+172,Muzaffarnagar,Mazaffarnagar,spelling_variant,source_text,"DFPD distillery list (2018-22)"
+177,Saharanpur,Saharnpur,spelling_variant,source_text,"DFPD distillery list (2018-22)"
+160,Kushinagar,Khushinagar,spelling_variant,source_text,"DFPD distillery list (2018-22)"

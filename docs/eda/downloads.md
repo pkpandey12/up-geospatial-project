@@ -16,7 +16,7 @@ Tick as you go. "Size" is an estimate unless marked ✓.
 | ✓ | Priority | Card | source_id | What to get | Format, size (est.) | Why now |
 |---|---|---|---|---|---|---|
 | ☑ | 1 | [D-E6](#d-e6-groundwater-block-categories-cgwb) | `cgwb_gw` | UP groundwater assessment, block table (2025 via INGRES, else 2024 PDF) (**registered 18 Dec (2024 report, 2024/25 fact sheets, GWRA-2025 block list)**) | XLSX/CSV <1 MB, or PDF 5–30 MB | Ethanol's water filter |
-| ☑ | 2 | [D-E2](#d-e2-lok-sabha-q-324-cane-yield-and-mills) | `sansad_cane` | LS Q 324 (2 Dec 2025) PDF with Annex I and II (**registered 18 Dec**) | PDF ~1 MB | Fills the 2020+ cane gap (30 districts) |
+| ☑ | 2 | [D-E2](#d-e2-lok-sabha-q-324-cane-yield-and-mills) | `sansad_cane` | LS Q 324 (2 Dec 2025) PDF with Annex I and II (**registered 18 Dec**) | PDF ~1 MB | Was to fill the 2020+ cane gap; fills 0 of 30 (DQ-019) |
 | ☑ | 3 | [D-E9b](#d-e9b-mandi-prices-for-maize-and-rice-ceda-agmarknet) | `agmarknet_ceda` | Daily maize, paddy, wheat, rice prices by market, UP, all districts: **via the API now** (`uv run fetch-ceda`), not by hand | JSON, gzipped, one file per crop per month | Grain ethanol inputs (S-4) |
 | ☑ | 4 | [D-E5](#d-e5-distilleries-and-ethanol-capacity) | `dfpd_distilleries` | DFPD approved-projects annexure (+ Dataful CSV if easy) (**registered 18 Dec (PDF; no Dataful CSV)**) | PDF 1–3 MB | Existing feedstock use |
 | ☑ | 5 | [D-E7b](#d-e7b-industrial-area-rates-upeida-upsida) | `industrial_land` | UPEIDA EOI brochure; any UPSIDA rate list (**registered 18 Dec (UPEIDA PDF; UPSIDA Land Bank, 3,984 plots)**) | PDF 2–10 MB | Land: the cheap-land alternative |
@@ -77,7 +77,9 @@ Tick as you go. "Size" is an estimate unless marked ✓.
 - **If it moved:** search cgwb.gov.in for "Dynamic Ground Water Resources Uttar Pradesh";
   the national report ("Dynamic Ground Water Resources of India 2024/2025") also has a
   block annexure for every state.
-- **Next:** a PDF annexure means a PDF-table parser with a fixture test (a Sage TODO).
+- **Done 18 Dec 2026:** `extract/cgwb.py` reads the 2024 UP report's **Annexure IV** (resources) and
+  **Annexure V** (stage of extraction % + category; not VII, which is water quality: DQ-018)
+  and the GWRA-2025 national block list. Loader: EDA 12.
 
 ### D-E2. Lok Sabha Q 324: cane yield and mills
 
@@ -97,6 +99,9 @@ Tick as you go. "Size" is an estimate unless marked ✓.
 2. `make register SRC=sansad_cane FILE=~/Downloads/AU324_dfOACC.pdf URL="https://eparlib.sansad.in/bitstream/123456789/3015866/1/AU324_dfOACC.pdf"`
 - **If it moved:** https://sansad.in/ls/questions → search "sugarcane" with date 02.12.2025,
   question 324; or eparlib's search for "AU324".
+- **Done 18 Dec 2026:** `extract/sansad.py`, loader EDA 13. Annex I is APY's yield to the
+  digit and fills none of the 30 missing districts (DQ-019); Annex II is 26 mills in 20
+  districts, with cane dues, not capacity.
 
 ### D-E9b. Mandi prices for maize and rice (CEDA Agmarknet)
 

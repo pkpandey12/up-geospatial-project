@@ -62,7 +62,7 @@ raw_materials:
   - id: cane_juice
     description: Sugarcane juice (direct route)
     route: cane_juice
-    tonnes_per_tonne_output: 18.1  # 70 L per t cane -> 1 / (0.070 x 0.789)
+    tonnes_per_tonne_output: 18.1  # 70 L per t cane (NITI, at 10% recovery) -> 1 / (0.070 x 0.789)
     price_inr_per_tonne: 3900  # SAP 2025-26, common varieties: Rs 390 per quintal
     quality_measure: sugar_recovery_pct
     reference_quality: 9.5  # UP average recovery, 2024-25
@@ -105,32 +105,38 @@ project_life_years: null  # partner
 provenance:
   raw_materials.c_heavy_molasses.tonnes_per_tonne_output:
     source: >-
-      NITI Aayog, Roadmap for Ethanol Blending in India 2020-25 (June 2021): C-heavy molasses
-      yields ~225 L/t. Figure recalled, not opened in session 2: verify against the report
-    confidence: moderate
+      NITI Aayog, Roadmap for Ethanol Blending in India 2020-25 (June 2021), Table 4.1
+      "Feedstock cost and ethanol yield" (printed p. 25): C molasses 225 litre per MT.
+      Checked against the registered PDF (niti_ethanol_roadmap) on 18 Dec 2026
+    confidence: strong
   raw_materials.c_heavy_molasses.availability.ratio:
     source: >-
-      Industry norm: C-heavy (final) molasses is ~4-4.5% of cane crushed. Not opened in
-      session 2: verify (mill annual reports, ISMA)
+      Industry norm: C-heavy (final) molasses is ~4-4.5% of cane crushed. Not in the NITI
+      roadmap (checked 18 Dec 2026); still to verify (mill annual reports, ISMA). Note: UP
+      mills crushed 956 lakh t of 2,456 lakh t produced in 2024-25 (cane department
+      statistics, sugar_mills), so cane production overstates cane crushed about 2.6x
     confidence: weak
   raw_materials.maize.tonnes_per_tonne_output:
     source: >-
-      NITI Aayog Roadmap 2020-25 (2021): maize ~380-410 L/t (lower bound used). Recalled,
-      not opened in session 2: verify
-    confidence: moderate
+      NITI Aayog Roadmap 2020-25 (2021), Table 4.1 (printed p. 25): maize 380 litre per MT.
+      Checked against the registered PDF on 18 Dec 2026. (NITI's grain plan, 666 crore L
+      from 165 LMT grain, implies ~404 L/t across grains)
+    confidence: strong
   raw_materials.maize.availability.ratio:
     source: Definition (district maize production is the supply indicator)
     confidence: strong
   raw_materials.rice.tonnes_per_tonne_output:
     source: >-
-      NITI Aayog Roadmap 2020-25 (2021): rice ~450-480 L/t (lower bound used). Recalled,
-      not opened in session 2: verify
-    confidence: moderate
+      NITI Aayog Roadmap 2020-25 (2021), Table 4.1 (printed p. 25): rice available with FCI
+      450 litre per MT (damaged food grains / broken rice: 400). Checked against the
+      registered PDF on 18 Dec 2026
+    confidence: strong
   raw_materials.cane_juice.tonnes_per_tonne_output:
     source: >-
-      Industry figure ~70-75 L ethanol per t cane via the juice route (lower bound used).
-      Not opened in session 2: verify
-    confidence: weak
+      NITI Aayog Roadmap 2020-25 (2021), Table 4.1 (printed p. 25): sugarcane juice / sugar /
+      sugar syrup, 70 litre per ton of sugarcane at 10% sugar recovery. Checked 18 Dec 2026.
+      UP's 2024-25 recovery was 9.67% with B-heavy (cane department), so ~68 L/t locally
+    confidence: moderate
   raw_materials.cane_juice.price_inr_per_tonne:
     source: >-
       UP state-advised price 2025-26: Rs 390/q common, Rs 400/q early varieties (Tribune,
@@ -138,7 +144,9 @@ provenance:
     confidence: strong
   raw_materials.cane_juice.reference_quality:
     source: >-
-      UP sugar department, 9.5% recovery for 2024-25 (Organiser, 3 Jan 2026; design doc §1)
+      UP sugar department, 9.5% recovery for 2024-25 (Organiser, 3 Jan 2026; design doc §1).
+      The cane department's own table (sugar_mills, Statistical Data 2025-26) gives 9.67%
+      with B-heavy and 10.68% without for 2024-25; 10.19% / 10.83% for 2025-26
     confidence: moderate
   raw_materials.cane_juice.availability.ratio:
     source: Definition (district cane production is the supply indicator)

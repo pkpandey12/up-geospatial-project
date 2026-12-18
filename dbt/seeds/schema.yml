@@ -1,0 +1,36 @@
+# Seed properties and tests. dbt itself arrives in Phase 3 (see dbt/README.md); until then
+# tests/test_seed_industrial_area.py checks the same rules with pytest.
+version: 2
+
+seeds:
+  - name: industrial_area_district
+    description: >-
+      Hand-built crosswalk from UPSIDA industrial areas to revenue districts. UPSIDA's own
+      "District" column is one of 16 regional offices, not a district (DQ-014). One row per
+      industrial area in the Land Bank export (EDA 16 writes the 102 areas to start from).
+      TODO(sage): build it (docs/TODO-sage.md).
+    columns:
+      - name: regional_office
+        description: UPSIDA regional office as printed (e.g. "AGRA", "PO TDS CITY")
+        tests:
+          - not_null
+      - name: industrial_area
+        description: Industrial area name exactly as printed in the export
+        tests:
+          - not_null
+          - unique
+      - name: lgd_district_code
+        description: LGD code of the revenue district the area lies in
+        tests:
+          - not_null
+          - relationships:
+              to: ref('lgd_district_spine')
+              field: lgd_district_code
+      - name: evidence
+        description: How the district was found
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["name_is_district", "upsida_page", "gis_map", "general_knowledge"]
+      - name: note
+        description: Free text, e.g. "Kosi Kalan is a town in Mathura district"

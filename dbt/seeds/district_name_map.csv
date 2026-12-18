@@ -9,13 +9,17 @@ azamgarh,123,Azamgarh,lgd_official
 baghpat,124,Baghpat,lgd_official
 bagpat,124,Bagpat,spelling_variant
 bahraich,125,Bahraich,lgd_official
+behraich,125,Behraich,spelling_variant
 ballia,126,Ballia,lgd_official
 balrampur,127,Balrampur,lgd_official
 banda,128,Banda,lgd_official
 barabanki,129,Bara Banki,lgd_official
 bareilly,130,Bareilly,lgd_official
+bareily,130,Bareily,spelling_variant
+barielly,130,Barielly,spelling_variant
 basti,131,Basti,lgd_official
 bijnor,132,Bijnor,lgd_official
+bijnore,132,Bijnore,spelling_variant
 budaun,133,Budaun,lgd_official
 badaun,133,Badaun,spelling_variant
 bulandshahr,134,Bulandshahr,lgd_official
@@ -57,6 +61,7 @@ lakhimpurkheri,159,Lakhimpur Kheri,alternate_name
 kheri,159,Kheri,lgd_official
 padrauna,160,Padrauna,former_name
 kushinagar,160,Kushinagar,lgd_official
+khushinagar,160,Khushinagar,spelling_variant
 lalitpur,161,Lalitpur,lgd_official
 lucknow,162,Lucknow,lgd_official
 mahamayanagar,163,Mahamaya Nagar,former_name
@@ -73,18 +78,23 @@ meerut,169,Meerut,lgd_official
 mirzapur,170,Mirzapur,lgd_official
 moradabad,171,Moradabad,lgd_official
 muzaffarnagar,172,Muzaffarnagar,lgd_official
+mazaffarnagar,172,Mazaffarnagar,spelling_variant
+muzzafarnagar,172,Muzzafarnagar,spelling_variant
+muzzaffarnagar,172,Muzzaffarnagar,spelling_variant
 pilibhit,173,Pilibhit,lgd_official
 pratapgarh,174,Pratapgarh,lgd_official
 raebareli,175,Rae Bareli,lgd_official
 raibareli,175,Rai Bareli,spelling_variant
 rampur,176,Rampur,lgd_official
 saharanpur,177,Saharanpur,lgd_official
+saharnpur,177,Saharnpur,spelling_variant
 santkabirnagar,178,Sant Kabir Nagar,lgd_official
 santkabeernagar,178,Sant Kabeer Nagar,spelling_variant
 santravidasnagarbhadohi,179,Sant Ravidas Nagar (Bhadohi),alternate_name
 santravidasnagar,179,Sant Ravidas Nagar,former_name
 bhadohi,179,Bhadohi,lgd_official
 shahjahanpur,180,Shahjahanpur,lgd_official
+sahjahanpur,180,Sahjahanpur,spelling_variant
 shrawasti,181,Shrawasti,lgd_official
 shravasti,181,Shravasti,spelling_variant
 siddharthnagar,182,Siddharthnagar,lgd_official

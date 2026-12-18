@@ -112,3 +112,40 @@ def test_committed_json_schema_is_up_to_date() -> None:
     assert committed == json_schema(), (
         "Schema changed: run `uv run validate-profiles config/product_profiles --write-schema`"
     )
+
+
+# ---------------------------------------------------------------- provenance coverage (D-41)
+def _numeric_leaves(data: Any, prefix: str = "") -> dict[str, float]:
+    """Every number in a profile dict, found WITHOUT schema.value_paths (an independent walk).
+
+    Raw materials are keyed by id, as provenance paths are. Skipped: schema_version and the
+    provenance block itself.
+    """
+    out: dict[str, float] = {}
+    if isinstance(data, dict):
+        for key, sub in data.items():
+            if not prefix and key in {"schema_version", "provenance"}:
+                continue
+            out |= _numeric_leaves(sub, f"{prefix}.{key}" if prefix else key)
+    elif isinstance(data, list):
+        for item in data:
+            if isinstance(item, dict) and "id" in item:
+                out |= _numeric_leaves(item, f"{prefix}.{item['id']}")
+    elif isinstance(data, int | float) and not isinstance(data, bool):
+        out[prefix] = data
+    return out
+
+
+@pytest.mark.parametrize("path", ALL_PROFILES, ids=lambda p: p.name)
+def test_every_number_in_a_profile_has_provenance(path: Path) -> None:
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    missing = sorted(set(_numeric_leaves(data)) - set(data.get("provenance") or {}))
+    assert not missing, f"{path.name}: numbers without a provenance entry: {missing}"
+
+
+def test_coverage_walk_catches_a_number_without_provenance(cbg_dict: dict[str, Any]) -> None:
+    cbg_dict["raw_materials"][0]["price_inr_per_tonne"] = 1234
+    rm_id = cbg_dict["raw_materials"][0]["id"]
+    leaves = _numeric_leaves(cbg_dict)
+    assert f"raw_materials.{rm_id}.price_inr_per_tonne" in leaves
+    assert f"raw_materials.{rm_id}.price_inr_per_tonne" not in cbg_dict["provenance"]
