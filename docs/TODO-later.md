@@ -1,5 +1,7 @@
 # Deferred work (not now)
 
+*Refreshed 24 Dec 2026. Open Phase 1 work: [TODO.md](TODO.md).*
+
 Items decided but parked for a later phase. Don't start them early; move an item into the
 session scope only when its phase begins.
 
@@ -13,6 +15,14 @@ session scope only when its phase begins.
 | Move the notebook fetchers (EDA 10, 11) into `src/up_siting/extract/`, following the HTTP extractor worked example | The worked example arrived early: `extract/ceda.py` (18 Dec 2026, decided by the user because the CEDA portal download failed) | Same manifest (`register_file(..., fetched_by="extractor")`); EDA 10/11 become pseudocode for Sage |
 | Airflow task wrapping `extract.ceda.fetch()` (monthly schedule) | CEDA refreshes monthly; the fetch is already resumable and idempotent | Key → Airflow connection/secret, never in the DAG file |
 | Strip control characters in loaders (DQ-001) | Postgres rejects NUL bytes | All text columns |
+| Port the GOBARdhan one-off into `extract/gobardhan.py` with a fixture test | A one-off isn't reproducible | Dedupe on `project_id` (DQ-016). The first version dropped one row per page |
+| Choose a `LICENSE` for the code | The repo is public without one, so nobody may legally reuse it | Code only; data keeps its publishers' terms |
+| CEDA commercial licence | The current terms are non-commercial | Before any paid use |
+
+## Later data, if CBG or land needs it
+
+SATAT lists (commercial CBG plants), the CSE report's plant table, the UPEIDA brochure's 33
+nodes, IGRS circle rates for 3–4 districts, district wheat prices (DQ-013).
 
 ## Geography stage (after the MVP)
 

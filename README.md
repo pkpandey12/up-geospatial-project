@@ -29,11 +29,12 @@ make          # list every target
 ## Layout
 
 ```
-docs/            BRIEF.md (plan), SETUP.md, TODO-sage.md, TODO-later.md, data-sources.md,
+docs/            BRIEF.md (plan), SETUP.md, TODO.md (standing task list), TODO-sage.md,
+                 TODO-later.md, data-sources.md,
                  design/ (design doc), learn/ (one page per tool),
                  eda/ (source register, download cards, plan, write-ups, data-quality log), sessions/
 notebooks/eda/   01_spine (worked example), 02_coverage, 03_district_table (Sage),
-                 10_apy_crop_production, 11_hq_climate (source loaders)
+                 10–16 (source loaders)
 config/product_profiles/   <product>.yaml + profile.schema.json
 src/up_siting/   common/ (paths, units, names, db), extract/ (LGD PDF parser, raw manifest),
                  load/ (Phase 2), profiles/ (schema, validator, derived quantities)

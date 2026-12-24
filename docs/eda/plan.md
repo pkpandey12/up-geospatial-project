@@ -9,13 +9,13 @@ sources join cleanly at district level and give an ethanol ranking someone could
 | Step | What | Notebook / file | Who | Status |
 |---|---|---|---|---|
 | 1 | LGD spine (75 districts) + name map | `01_spine.ipynb` | Claude (worked example) | ✅ 22 Nov |
-| 2 | Coverage audit: every source × 75 districts, years, gaps, licence | `02_coverage.ipynb` | Sage | Skeleton updated (session 2) |
+| 2 | Coverage audit: every source × 75 districts, years, gaps, licence | `02_coverage.ipynb` | Sage | Can start; not started |
 | — | Source loaders: one tidy table per source at its own grain, LGD-mapped | `10_apy_crop_production`, `11_hq_climate`, `12_cgwb_groundwater_blocks`, `13_sansad_cane_yield`, `14_distilleries_and_sugar`, `15_livestock_census`, `16_industrial_land_upsida` | Claude | 10–16 ✅ (18 Dec 2026); 15 and 16 keep their own keys (Census 2011 code, UPSIDA area) for Sage's joins |
-| 3 | Product profiles with source + confidence; partner figures in the private overlay | `config/product_profiles/{ethanol,cbg}.yaml`; `private/` | Claude (public), partner (private) | Public v2 ✅; overlay by 15 Dec |
+| 3 | Product profiles with source + confidence; partner figures in the private overlay | `config/product_profiles/{ethanol,cbg}.yaml`; `private/` | Claude (public), partner (private) | Ethanol checked against NITI ✅ (18 Dec); CBG ratios open; partner overlay was due 15 Dec, not received |
 | 4 | Each variable alone: distribution, spread between districts, outliers, trend | one section per variable in `04_variables.ipynb` (to create) | Sage | — |
-| 5 | Join into one district table: 75 rows, one per LGD code, coverage per column | `03_district_table.ipynb` | Sage | Skeleton (session 2) |
-| 6 | Correlations and redundancy (don't count one effect twice) | `03_district_table.ipynb` §6 | Sage | — |
-| 7 | Check against the ground: partner's **sealed** good/avoid list; deal prices vs circle rates | `07_ground_truth.ipynb` (to create) | Sage | Waiting on partner (15 Dec) |
+| 5 | Join into one district table: 75 rows, one per LGD code, coverage per column | `03_district_table.ipynb` | Sage | Pseudocode and asserts ready (18 Dec); not started |
+| 6 | Correlations and redundancy (don't count one effect twice) | `03_district_table.ipynb` §8 | Sage | After step 5 |
+| 7 | Check against the ground: partner's **sealed** good/avoid list; deal prices vs circle rates | `07_ground_truth.ipynb` (to create) | Sage | Waiting on partner (was due 15 Dec) |
 | 8 | Prototype cost model + naive baseline + go/pivot | `08_cost_model.ipynb` (to create) | Sage | — |
 
 ## Variables for ethanol (and how each reaches the district without a map)
